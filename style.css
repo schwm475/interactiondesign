@@ -1,0 +1,458 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --fg: #e8e4dc;
+  --fg-dim: rgba(232, 228, 220, 0.45);
+  --accent: #c8b89a;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: #0a0a08;
+  color: var(--fg);
+  font-family: "Courier New", monospace;
+  overflow-x: hidden;
+}
+
+.first-artifact {
+  transform: translate(-65%, -50%);
+  margin-top: 120px;
+  transition: opacity 1s ease;
+}
+
+body.at-top .first-artifact {
+  opacity: 0.2 !important;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 2.2rem;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.topbar-title {
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: var(--fg);
+  text-decoration: none;
+  pointer-events: all;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.038;
+  animation: grainShift 0.12s steps(1) infinite;
+}
+@keyframes grainShift {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: -30px 20px;
+  }
+  50% {
+    background-position: 15px -10px;
+  }
+  75% {
+    background-position: -20px -30px;
+  }
+  100% {
+    background-position: 10px 15px;
+  }
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 188;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+/* ─── LANDING ────────────────────────────────────── */
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: transparent;
+  overflow: hidden;
+  transition:
+    opacity 1.8s ease,
+    visibility 1.8s ease;
+}
+#landing.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-video {
+  display: none;
+}
+/* .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.hero-video.visible {
+  opacity: 1;
+} */
+
+.hero-fog {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 8, 0.15) 0%,
+    rgba(10, 10, 8, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── HERO TEXT ──────────────────────────────────── */
+.hero-text {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: left;
+  font-size: clamp(0.75rem, 1.8vw, 1.4rem);
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  color: var(--fg);
+  animation: textFadeInOut 6s linear forwards;
+  -webkit-font-smoothing: antialiased;
+  backface-visibility: hidden;
+}
+
+@keyframes textFadeInOut {
+  0% {
+    opacity: 1;
+    transform: translate(-20%, -50%) scale(0.8);
+  }
+  30% {
+    opacity: 0.4;
+    transform: translate(-20%, -50%) scale(4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-30%, -50%) scale(0);
+  }
+}
+/* ─── SVG HERO BACKGROUND───────────────────────────── */
+.system-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.system-bg .bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform-origin: center center;
+}
+.system-bg .bg-base {
+  opacity: 1;
+}
+
+.system-bg .bg-layer-2 {
+  transition:
+    opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.system-bg .bg-layer-3 {
+  transition:
+    opacity 3.6s 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.system-bg .bg-layer-4 {
+  transition:
+    opacity 5s 3.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.at-top .bg-layer-2 {
+  opacity: 0 !important;
+  filter: blur(0.5px);
+}
+
+body.at-top .bg-layer-3 {
+  opacity: 0 !important;
+  filter: blur(1.2px);
+}
+
+body.at-top .bg-layer-4 {
+  opacity: 0 !important;
+  filter: blur(2px);
+}
+
+body:not(.at-top) .bg-layer-2 {
+  opacity: 0.5;
+  filter: blur(0);
+}
+
+body:not(.at-top) .bg-layer-3 {
+  opacity: 0.22;
+  filter: blur(0);
+}
+
+body:not(.at-top) .bg-layer-4 {
+  opacity: 0.12;
+  filter: blur(0);
+}
+
+.system-bg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  overflow: visible;
+}
+
+/* ─── ARCHIVE BG VIDEO ───────────────────────────── */
+.archive-bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+.archive-bg-video.visible {
+  opacity: 0.5;
+}
+
+/* ─── DEPTH BAR ──────────────────────────────────── */
+/* .depth-bar {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 120px;
+  background: rgba(232, 228, 220, 0.12);
+  z-index: 150;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.depth-bar.visible {
+  opacity: 1;
+}
+.depth-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  height: 0%;
+  transition: height 0.1s linear;
+}
+
+.scroll-driver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+} */
+
+/* ─── ARTIFACT SPACE ─────────────────────────────── */
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.space.visible {
+  pointer-events: all;
+}
+
+/* ─── ARTIFACTS — JS controls opacity+transform inline ── */
+.artifact {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+}
+.artifact.shift-left {
+  left: 30%;
+}
+.artifact.shift-right {
+  left: 70%;
+}
+
+.card {
+  position: relative;
+  width: 400px;
+  height: 100%;
+  background: #0a0a08;
+  border: 1px solid rgba(232, 228, 220, 0.12);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+  /* backdrop-filter: blur(4px); */
+}
+
+.card:hover {
+  border-color: rgba(255, 170, 0, 0.4);
+}
+
+.card--sm {
+  width: 180px;
+}
+
+.card--wide {
+  width: 380px;
+}
+
+.card--portrait img {
+  width: 100%;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  object-fit: contain;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+
+.card--portrait img {
+  aspect-ratio: 3/4;
+}
+
+.card:hover img {
+  opacity: 0;
+  transform: scale(1.01);
+}
+
+.card-meta {
+  display: none;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.8rem;
+  background: black;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  max-width: 92%;
+  color: var(--fg);
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+}
+
+.caption-id {
+  font-size: 0.48rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 228, 220, 0.55);
+}
+
+.caption-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fff;
+}
+
+.caption-text {
+  font-size: 0.56rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #fff;
+  max-width: 28ch;
+}
+
+.card {
+  position: relative;
+}
+
+.card img {
+  pointer-events: none;
+}
+
+.end {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--fg-dim);
+  text-align: center;
+}
+.end div {
+  margin-bottom: 0.8rem;
+}
+
+.end-note {
+  display: block;
+  margin-top: 11rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: #fff;
+  opacity: 0.7;
+  max-width: 420px;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+}
